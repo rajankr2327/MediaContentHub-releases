@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download MediaContentHub for Windows</title>
+<meta name="description" content="Free Windows app to save media you have the right to keep and to work with PDF, image and video files on your own PC.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#20242d;--paper:#f4f5f7;--gold:#dbab37;--red:#c62f2f;--muted:#565d6b;--line:#d5d8de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(34px,6vw,58px);margin:0 0 16px;max-width:15ch}
+h2{font-size:28px;margin:0 0 12px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{background:var(--ink);color:#fff;border-bottom:5px solid var(--gold);padding-bottom:48px}
+.brand{display:flex;align-items:center;gap:12px;padding-top:22px;padding-bottom:56px;font-weight:600}
+.brand img{width:44px;height:44px}
+header p{max-width:52ch;color:#d9dce3;margin:0 0 28px}
+.button{display:inline-block;background:var(--gold);color:var(--ink);font-weight:600;font-size:20px;text-decoration:none;padding:14px 28px;border-radius:6px}
+header .small{font-size:16px;margin-top:12px}
+header figure{margin:40px 0 0}
+header img.shot{width:100%;height:auto;display:block;border:1px solid #454b59;border-radius:8px}
+section{padding-top:56px}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+ol{padding-left:22px;max-width:65ch}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:16px;color:var(--muted)}
+@media(max-width:600px){dl div{grid-template-columns:1fr;gap:4px}.brand{padding-bottom:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt=""> ParidhiSec Technologies</div>
+    <h1>MediaContentHub for Windows</h1>
+    <p>Save videos you have the right to keep, and work on PDF, image and video files on your own PC.</p>
+    <a class="button" href="https://github.com/rajankr2327/MediaContentHub-releases/releases/latest/download/MediaContentHub.exe">Download for Windows</a>
+    <p class="small">Free beta for Windows 10 and 11, about 300 MB. No installer needed.</p>
+    <figure><img class="shot" src="app.png" width="1280" height="760" alt="MediaContentHub home screen with a box for pasting a link and a menu of downloads and tools"></figure>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <dl>
+      <div><dt>Downloads</dt><dd>Paste a link from a supported site. Queue single videos or a playlist. Some sites and posts need sign-in or are not supported.</dd></div>
+      <div><dt>PDF tools</dt><dd>Merge, split, compress, protect, convert to images and more.</dd></div>
+      <div><dt>Image and video tools</dt><dd>Resize, crop, convert, trim and extract audio.</dd></div>
+      <div><dt>Library</dt><dd>Find, rename and organise the files you have saved.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Start using it</h2>
+    <ol>
+      <li>Download the file and keep it in a folder you can write to, such as Documents.</li>
+      <li>Double-click it. The first start takes a little while.</li>
+      <li>The app is not code-signed, so Windows may warn you. If you downloaded it from this page, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li>When a new version is available, the app asks before updating.</li>
+    </ol>
+    <details><summary>Check that your download is genuine</summary>
+      <p>Run <code>Get-FileHash .\MediaContentHub.exe</code> in PowerShell and compare the result with the <code>sha256</code> value in <code>update.json</code> on the <a href="https://github.com/rajankr2327/MediaContentHub-releases/releases/latest">latest release page</a>.</p>
+    </details>
+  </section>
+  <section>
+    <h2>Privacy and terms</h2>
+    <details><summary>Privacy</summary>
+      <p>Your files, history and settings are stored on your PC. The app connects to the sites whose links you enter, and to GitHub to check for updates. This page is hosted by GitHub and loads fonts from Google, and both may log your visit.</p>
+    </details>
+    <details><summary>Terms of use</summary>
+      <p>Download and convert only content you own or have permission to use, and follow the terms of the sites you use. The software is provided as is, without warranty, to the extent the law allows.</p>
+    </details>
+    <details><summary>Third-party software</summary>
+      <p>Includes <a href="https://ffmpeg.org">FFmpeg</a> (GPL, <a href="https://github.com/BtbN/FFmpeg-Builds">build</a>), <a href="https://poppler.freedesktop.org">Poppler</a> (GPL, <a href="https://github.com/oschwartz10612/poppler-windows">build</a>) and <a href="https://github.com/denoland/deno">Deno</a> (MIT).</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 ParidhiSec Technologies Private Limited. Developed by Rajan Kumar.</div></footer>
+</body>
+</html>
