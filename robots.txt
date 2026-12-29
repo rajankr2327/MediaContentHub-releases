@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rajankr2327.github.io/MediaContentHub-releases/sitemap.xml

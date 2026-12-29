@@ -1,2 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/help.html</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/releases.html</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/privacy.html</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/terms.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/about.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/accessibility.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/bug-report.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/compatibility.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/dependencies.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/docs.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/download.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/faq.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/feature-request.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/features.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/file-library.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/formats.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/help.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/image-tools.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/index.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/notifications.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/pdf-tools.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/privacy.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/releases.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/roadmap.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/screenshots.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/security.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/support.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/terms.html</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/eula.html</loc></url><url><loc>https://rajankr2327.github.io/MediaContentHub-releases/feedback.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/tool-finder.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/tour.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/tutorials.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/video-downloader.html</loc></url>
+  <url><loc>https://rajankr2327.github.io/MediaContentHub-releases/video-tools.html</loc></url>
+</urlset>
