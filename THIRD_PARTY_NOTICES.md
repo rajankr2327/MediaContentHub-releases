@@ -1,4 +1,4 @@
-# Third-party notices (MediaContentHub 1.0.3)
+# Third-party notices (MediaContentHub 1.0.4)
 
 | Component | Licence | Source |
 |---|---|---|
