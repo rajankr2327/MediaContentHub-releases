@@ -169,7 +169,26 @@ async function toImages(file) {
   }
 }
 $('tool').onchange = setup;
-document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => { $('tool').value = b.dataset.tool; setup(); }; });
+// Each tool is its own screen, kept in the address so the phone's Back button works.
+function show() {
+  const t = location.hash.slice(1), known = [...$('tool').options].some((o) => o.value === t);
+  document.body.classList.toggle('open', known);
+  $('back').hidden = !known;
+  if (known) {
+    $('tool').value = t; setup();
+    $('title').textContent = $('tool').selectedOptions[0].text; $('sub').textContent = 'MediaContentHub';
+  } else { $('title').innerHTML = 'Media<span>ContentHub</span>'; $('sub').textContent = 'by ParidhiSec Technologies'; }
+  scrollTo(0, 0);
+}
+function tab(name) {
+  document.querySelectorAll('[data-tool]').forEach((b) => { b.hidden = name !== 'all' && b.dataset.group !== name; });
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name));
+}
+document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.tool; }; });
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => tab(b.dataset.tab); });
+$('back').onclick = () => { location.hash = ''; };
+window.addEventListener('hashchange', show);
+tab('all');
 $('go').onclick = async () => {
   $('go').disabled = true;
   try { const job = run(); $('status').textContent = 'Working…'; await job; $('status').textContent = 'Ready.'; }
@@ -177,4 +196,5 @@ $('go').onclick = async () => {
   $('go').disabled = false;
 };
 setup();
+show();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
