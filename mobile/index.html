@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MediaContentHub Mobile</title><meta name="description" content="PDF and image tools that run on your phone. Files are not uploaded.">
+<meta name="theme-color" content="#191a1c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--ink:#191a1c;--paper:#f4f2ec;--deep:#eae7df;--card:#fffefa;--line:#d5d1c7;--accent:#d98217;--light:#f0a43b;--muted:#62666b;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--ink);color:#fff;display:flex;gap:12px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+header img{width:44px;height:44px;border-radius:10px;background:#fff}
+header b{display:block;font:700 20px/1.2 var(--serif)}header b span{color:var(--light)}header small{color:#c9cacc}
+.intro{background:var(--deep);padding:18px 16px}h1{font:700 26px/1.2 var(--serif);margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
+main{max-width:600px;margin:auto;padding:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards button{text-align:left;background:var(--card);border:1px solid var(--line);padding:12px;font:700 15px/1.3 var(--serif)}
+.cards button small{display:block;font:12px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.cards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.cards button:last-child{grid-column:1/-1}
+label{display:block;margin:14px 0;font-weight:600}select,input,button{width:100%;font:inherit;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#go,#out a{background:var(--accent);border:0;font-weight:700;margin-top:8px}#go:disabled{opacity:.5}
+#out a{display:block;text-align:center;padding:12px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.note{border-left:3px solid var(--accent);background:var(--deep);padding:12px;margin-top:20px}
+footer{background:var(--ink);color:#c9cacc;padding:18px 16px;font-size:13px}footer a{color:var(--light)}
+</style></head><body><header><img src="icon-192.png" alt=""><div><b>Media<span>ContentHub</span></b><small>by ParidhiSec Technologies</small></div></header>
+<div class="intro"><h1>Tools on your phone</h1><p>PDF and image tools. Your files stay on this device.</p></div>
+<main>
+<div class="cards"><button type="button" data-tool="img2pdf">Images to PDF<small>Photos into one file</small></button><button type="button" data-tool="merge">Merge PDFs<small>Join several files</small></button><button type="button" data-tool="pages">Extract pages<small>Keep only some pages</small></button><button type="button" data-tool="rotate">Rotate PDF<small>Turn pages 90°</small></button><button type="button" data-tool="image">Resize or convert images<small>JPG, PNG or WebP</small></button></div>
+<section>
+<label hidden>Tool<select id="tool">
+<option value="img2pdf">Images to PDF</option><option value="merge">Merge PDFs</option><option value="pages">Extract PDF pages</option><option value="rotate">Rotate PDF</option><option value="image">Resize or convert images</option></select></label>
+<label>Files<input type="file" id="files" multiple></label>
+<label id="pagesBox" hidden>Pages (example: 1-3,5)<input id="pages" inputmode="text"></label>
+<div id="imageBox" hidden><label>Format<select id="format"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+<label>Longest side in pixels (blank keeps size)<input id="size" type="number" min="16" max="8000" inputmode="numeric"></label></div>
+<button id="go">Create</button><p id="status" role="status"></p><div id="out"></div>
+</section>
+<section class="note"><b>Install:</b> in Chrome choose <b>Add to Home screen</b> from the menu; on iPhone use Safari’s <b>Share → Add to Home Screen</b>.</section>
+</main><footer>For video downloading and more tools, get the <a href="../">Windows app</a>.</footer><script src="pdf-lib.min.js"></script><script src="app.js"></script></body></html>
