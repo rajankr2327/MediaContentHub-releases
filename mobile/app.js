@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
-const IMAGE_TOOLS = ['img2pdf', 'image', 'imgrotate', 'imgmark'];
-const ONE_FILE = ['pages', 'delete', 'reorder', 'pdf2img'];
-const ASK = { pages: 'Pages to keep (example: 1-3,5)', delete: 'Pages to delete (example: 2,4)', reorder: 'New page order (example: 3,1,2)',
+const IMAGE_TOOLS = ['img2pdf', 'image', 'imgrotate', 'imgmark', 'imgcrop'];
+const ONE_FILE = ['pages', 'delete', 'reorder', 'pdf2img', 'compress'];
+const ASK = { imgcrop: 'Shape as width:height (example: 1:1 or 16:9)', pages: 'Pages to keep (example: 1-3,5)', delete: 'Pages to delete (example: 2,4)', reorder: 'New page order (example: 3,1,2)',
   watermark: 'Watermark text', imgmark: 'Watermark text', crop: 'Margin to trim from each side, in percent (1-40)' };
 let urls = [];
 
@@ -12,9 +12,10 @@ function clear() {
 function setup() {
   const t = $('tool').value;
   clear(); $('files').value = '';
-  $('files').accept = IMAGE_TOOLS.includes(t) ? 'image/*' : 'application/pdf';
+  $('files').accept = t === 'subs' ? '.srt,.vtt' : IMAGE_TOOLS.includes(t) ? 'image/*' : 'application/pdf';
   $('files').multiple = !ONE_FILE.includes(t);
   document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === t));
+  $('hint').hidden = t !== 'compress';
   $('pagesBox').hidden = !ASK[t]; $('pagesLabel').textContent = ASK[t] || ''; $('pages').value = ''; $('imageBox').hidden = t !== 'image';
 }
 function offer(data, name, type) {
@@ -62,6 +63,38 @@ async function run() {
   if (ASK[t] && !text) throw new Error('Fill in: ' + ASK[t]);
   if (t === 'crop' && !(+text >= 1 && +text <= 40)) throw new Error('Enter a number from 1 to 40.');
   if (t === 'pdf2img') return toImages(files[0]);
+  if (t === 'compress') return compress(files[0]);
+  if (t === 'subs') {
+    for (const f of files) {
+      const src = (await f.text()).replace(/^\uFEFF/, '').replace(/\r/g, '');
+      const vtt = src.startsWith('WEBVTT');
+      const made = vtt
+        ? src.split(/\n{2,}/).filter((b) => b.includes('-->')).map((b, i) => {
+            const lines = b.split('\n'), at = lines.findIndex((l) => l.includes('-->'));
+            const times = lines[at].split('-->').map((x) => {
+              const v = x.trim().split(' ')[0].replace('.', ',');
+              return v.split(':').length < 3 ? '00:' + v : v;
+            });
+            return [i + 1, times.join(' --> '), ...lines.slice(at + 1)].join('\n');
+          }).join('\n\n') + '\n'
+        : 'WEBVTT\n\n' + src.replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2');
+      offer(made, f.name.replace(/\.[^.]*$/, '') + (vtt ? '.srt' : '.vtt'), 'text/plain');
+    }
+    return;
+  }
+  if (t === 'imgcrop') {
+    const [w, h] = text.split(':').map(Number);
+    if (!(w > 0 && h > 0)) throw new Error('Enter a shape like 1:1 or 16:9.');
+    for (const f of files) {
+      const bmp = await createImageBitmap(f);
+      const cw = Math.min(bmp.width, Math.round(bmp.height * w / h)), ch = Math.min(bmp.height, Math.round(bmp.width * h / w));
+      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      c.getContext('2d').drawImage(bmp, (bmp.width - cw) / 2, (bmp.height - ch) / 2, cw, ch, 0, 0, cw, ch); bmp.close();
+      const png = f.type === 'image/png', type = png ? 'image/png' : 'image/jpeg';
+      offer(await new Promise((done) => c.toBlob(done, type, 0.9)), f.name.replace(/\.[^.]*$/, '') + '-crop.' + (png ? 'png' : 'jpg'), type);
+    }
+    return;
+  }
   if (['image', 'imgrotate', 'imgmark'].includes(t)) {
     for (const f of files) {
       const ext = t === 'image' ? $('format').value : f.type === 'image/png' ? 'png' : 'jpeg';
@@ -104,6 +137,24 @@ async function run() {
     }
   }
   offer(await out.save(), { img2pdf: 'images.pdf', merge: 'merged.pdf' }[t] || t + '.pdf', 'application/pdf');
+}
+async function compress(file) {
+  const pdfjs = await import('./pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = './pdf.worker.min.mjs';
+  const doc = await pdfjs.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+  if (doc.numPages > 30) throw new Error('Use a PDF with 30 pages or fewer.');
+  const out = await PDFLib.PDFDocument.create();
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n), size = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: 1.3 });
+    const c = document.createElement('canvas'); c.width = view.width; c.height = view.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: view }).promise;
+    const blob = await new Promise((done) => c.toBlob(done, 'image/jpeg', 0.6));
+    const img = await out.embedJpg(await blob.arrayBuffer());
+    out.addPage([size.width, size.height]).drawImage(img, { x: 0, y: 0, width: size.width, height: size.height });
+  }
+  const data = await out.save();
+  if (data.length >= file.size) throw new Error('This PDF is already small; compressing would make it bigger.');
+  offer(data, 'compressed.pdf', 'application/pdf');
 }
 async function toImages(file) {
   const pdfjs = await import('./pdf.min.mjs');
