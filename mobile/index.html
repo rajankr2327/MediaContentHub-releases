@@ -15,7 +15,7 @@ main{max-width:600px;margin:auto;padding:16px}
 .cards button{text-align:left;background:var(--card);border:1px solid var(--line);padding:12px;font:700 15px/1.3 var(--serif)}
 .cards button small{display:block;font:12px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:4px}
 .cards button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
-.cards button:last-child{grid-column:1/-1}
+.cards button:last-child:nth-child(odd){grid-column:1/-1}
 label{display:block;margin:14px 0;font-weight:600}select,input,button{width:100%;font:inherit;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #go,#out a{background:var(--accent);border:0;font-weight:700;margin-top:8px}#go:disabled{opacity:.5}
 #out a{display:block;text-align:center;padding:12px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
@@ -24,12 +24,11 @@ footer{background:var(--ink);color:#c9cacc;padding:18px 16px;font-size:13px}foot
 </style></head><body><header><img src="icon-192.png" alt=""><div><b>Media<span>ContentHub</span></b><small>by ParidhiSec Technologies</small></div></header>
 <div class="intro"><h1>Tools on your phone</h1><p>PDF and image tools. Your files stay on this device.</p></div>
 <main>
-<div class="cards"><button type="button" data-tool="img2pdf">Images to PDF<small>Photos into one file</small></button><button type="button" data-tool="merge">Merge PDFs<small>Join several files</small></button><button type="button" data-tool="pages">Extract pages<small>Keep only some pages</small></button><button type="button" data-tool="rotate">Rotate PDF<small>Turn pages 90°</small></button><button type="button" data-tool="image">Resize or convert images<small>JPG, PNG or WebP</small></button></div>
+<div class="cards"><button type="button" data-tool="img2pdf">Images to PDF<small>Photos into one file</small></button><button type="button" data-tool="merge">Merge PDFs<small>Join several files</small></button><button type="button" data-tool="pages">Extract pages<small>Keep only some pages</small></button><button type="button" data-tool="delete">Delete pages<small>Remove pages</small></button><button type="button" data-tool="reorder">Reorder pages<small>Choose a new order</small></button><button type="button" data-tool="rotate">Rotate PDF<small>Turn pages 90°</small></button><button type="button" data-tool="watermark">Watermark PDF<small>Text across every page</small></button><button type="button" data-tool="number">Page numbers<small>Number every page</small></button><button type="button" data-tool="crop">Crop PDF<small>Trim the margins</small></button><button type="button" data-tool="pdf2img">PDF to images<small>One JPG per page</small></button><button type="button" data-tool="image">Resize or convert<small>JPG, PNG or WebP</small></button><button type="button" data-tool="imgrotate">Rotate image<small>Turn photos 90°</small></button><button type="button" data-tool="imgmark">Watermark image<small>Text on photos</small></button></div>
 <section>
-<label hidden>Tool<select id="tool">
-<option value="img2pdf">Images to PDF</option><option value="merge">Merge PDFs</option><option value="pages">Extract PDF pages</option><option value="rotate">Rotate PDF</option><option value="image">Resize or convert images</option></select></label>
+<label hidden>Tool<select id="tool"><option value="img2pdf">Images to PDF</option><option value="merge">Merge PDFs</option><option value="pages">Extract pages</option><option value="delete">Delete pages</option><option value="reorder">Reorder pages</option><option value="rotate">Rotate PDF</option><option value="watermark">Watermark PDF</option><option value="number">Page numbers</option><option value="crop">Crop PDF</option><option value="pdf2img">PDF to images</option><option value="image">Resize or convert</option><option value="imgrotate">Rotate image</option><option value="imgmark">Watermark image</option></select></label>
 <label>Files<input type="file" id="files" multiple></label>
-<label id="pagesBox" hidden>Pages (example: 1-3,5)<input id="pages" inputmode="text"></label>
+<label id="pagesBox" hidden><span id="pagesLabel"></span><input id="pages"></label>
 <div id="imageBox" hidden><label>Format<select id="format"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
 <label>Longest side in pixels (blank keeps size)<input id="size" type="number" min="16" max="8000" inputmode="numeric"></label></div>
 <button id="go">Create</button><p id="status" role="status"></p><div id="out"></div>
